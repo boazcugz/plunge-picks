@@ -20,7 +20,9 @@ http://plungewise.com/*              https://plungewise.com/:splat    301!
 /diy-chest-freezer-cold-plunge     /freezer-plunge    301!
 /diy-chest-freezer-cold-plunge.html    /freezer-plunge    301!
 /freezer-plunge.html    /freezer-plunge    301!
-/index.html    /    301!
+/    /freezer-plunge    301!
+/index.html    /freezer-plunge    301!
+/calculators.html    /calculators    301!
 /about.html    /about    301!
 /affiliate-disclosure.html    /affiliate-disclosure    301!
 /best-budget-cold-plunge.html    /best-budget-cold-plunge    301!
