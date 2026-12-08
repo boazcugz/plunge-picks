@@ -1,0 +1,104 @@
+/* PlungeWise unified layer (DEMO). Loaded last on every page.
+   Source of truth for the look: /freezer-plunge.
+   Tokens: ink #062c50, blue #138aee, sky #edf8ff, line #dcecf8, buy orange #ffbc38. */
+
+/* 1. Guide pages: swap the old teal/dark palette for the freezer palette */
+:root{
+  --bg:#062c50;--bg-alt:#0b3a66;--ink:#062c50;--ink-soft:#507087;
+  --accent:#138aee;--accent-deep:#0b70d0;--gold:#ffbc38;--line:#dcecf8;
+  --radius:19px;--shadow:0 6px 28px #0b75bd10;
+  --pw-ink:#062c50;--pw-blue:#138aee;--pw-sky:#edf8ff;--pw-line:#dcecf8;--pw-muted:#507087;
+}
+body{color:var(--pw-ink)}
+.article h1{font-size:clamp(30px,4.2vw,44px);font-weight:900;letter-spacing:-.035em;line-height:1.08}
+.article h2{font-weight:800;letter-spacing:-.025em}
+.article a:not(.btn):not(.pw-buy){color:#0b70d0}
+.callout{background:var(--pw-sky)!important;border:1px solid var(--pw-line)!important;border-left:4px solid var(--pw-blue)!important;border-radius:19px!important}
+.product-box{border:1px solid var(--pw-line)!important;border-radius:19px!important;background:linear-gradient(150deg,#fff,#fbfdff)!important;box-shadow:0 6px 28px #0b75bd0d!important}
+.cmp-table th{background:var(--pw-ink)!important}
+.cmp-table{border-radius:12px;overflow:hidden}
+.article-hero{border-radius:19px!important}
+.crumbs a{color:#0b70d0}
+
+/* Every affiliate button looks the same as on the freezer page (orange = "this goes to a shop") */
+a.btn.pw-buy,.product-box a.pw-buy,a.button-link.pw-buy{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:11px 20px;
+  border-radius:11px;background:linear-gradient(110deg,#ffbd39,#ffca59)!important;color:#352307!important;
+  border:1px solid #f7b63b;font-weight:800;text-decoration:none!important;box-shadow:none;transition:filter .16s,transform .16s}
+a.btn.pw-buy:hover,.product-box a.pw-buy:hover{filter:brightness(1.04);transform:translateY(-2px)}
+
+/* Internal "next" buttons stay blue */
+a.btn:not(.pw-buy){background:var(--pw-blue);color:#fff;border-radius:11px}
+.pw-aff-note{font-size:12px;color:var(--pw-muted);margin:8px 0 0!important}
+
+/* 2. One header for the whole site */
+.pw-h{background:#f8fcff;border-bottom:1px solid #dbeaf3;position:sticky;top:0;z-index:50;font-family:Arial,Helvetica,sans-serif}
+.pw-in{max-width:1200px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.pw-brand{font-weight:900;font-size:26px;letter-spacing:-1.3px;color:#062c50!important;text-decoration:none!important;white-space:nowrap}
+.pw-brand span{color:#138aee}
+.pw-h .pw-nav{display:flex!important;align-items:center;gap:22px!important;margin:0 0 0 auto;padding:0;position:static;background:none;flex-direction:row}
+.pw-h .pw-nav a{display:flex!important;font-size:13px!important;font-weight:700!important;color:#062c50!important;text-decoration:none!important;min-height:44px;align-items:center;white-space:nowrap;margin:0!important;padding:0!important;background:none!important;letter-spacing:0}
+.pw-h .pw-nav a:hover,.pw-h .pw-nav a[aria-current]{color:#0b6fc2!important}
+.pw-h .pw-cta{display:flex;align-items:center;background:#138aee;color:#fff!important;padding:0 16px;border-radius:11px;min-height:40px;font-size:13px;font-weight:800;text-decoration:none!important;white-space:nowrap}
+.pw-h .pw-cta:hover{background:#0b70d0}
+@media(max-width:820px){
+  .pw-in{height:auto;flex-wrap:wrap;padding:8px 16px 0;gap:0 10px}
+  .pw-h .pw-nav{order:3;width:100%;margin:0;gap:16px!important;overflow-x:auto;scrollbar-width:none}
+  .pw-h .pw-nav::-webkit-scrollbar{display:none}
+  .pw-h .pw-nav a{min-height:40px;font-size:13px!important}
+  .pw-h .pw-cta{min-height:38px;padding:0 13px}
+}
+
+/* 3. "Three ways in" strip under the title of guide pages */
+.pw-paths{margin:0 0 30px;padding:16px;border:1px solid var(--pw-line);border-radius:19px;background:var(--pw-sky)}
+.pw-paths p.k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px!important;color:#0b70d0}
+.pw-paths .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pw-paths a{display:block;background:#fff;border:1px solid var(--pw-line);border-radius:14px;padding:12px 14px;text-decoration:none!important;color:var(--pw-ink)!important;transition:transform .15s,border-color .15s}
+.pw-paths a:hover{transform:translateY(-2px);border-color:#9fcdf2}
+.pw-paths b{display:block;font-size:15px;margin-bottom:3px}
+.pw-paths span{display:block;font-size:13px;color:var(--pw-muted);line-height:1.4}
+.pw-paths a.hot{border:2px solid #ffbc38}
+.pw-paths a.hot b::after{content:" →";color:#138aee}
+@media(max-width:640px){.pw-paths .g{grid-template-columns:1fr}}
+
+/* 4. "Next steps" box at the end of every page (same as freezer page) */
+.pw-next{max-width:760px;margin:40px auto 0;padding:0 24px}
+.pw-next .box{background:var(--pw-sky);border:1px solid var(--pw-line);border-radius:19px;padding:22px 24px}
+.pw-next h2{font-size:24px;margin:0 0 8px;letter-spacing:-.02em;color:var(--pw-ink)}
+.pw-next a{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid #d3e7f6;font-weight:700;color:#0b5fae!important;text-decoration:none!important}
+.pw-next a:first-of-type{border-top:0}
+.pw-next a::after{content:"→"}
+
+/* 5. One footer */
+.pw-f{border-top:1px solid #dfedf6;margin-top:48px;padding:28px 0 90px;color:#567082;background:#fbfdff;font-family:Arial,Helvetica,sans-serif;font-size:13px}
+.pw-f .pw-in{height:auto;display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:24px;align-items:start}
+.pw-f b{display:block;color:#062c50;margin-bottom:8px;font-size:13px}
+.pw-f a{display:block;color:#315c78!important;text-decoration:none!important;padding:4px 0}
+.pw-f a:hover{color:#138aee!important}
+.pw-f .pw-brand{font-size:22px;margin-bottom:6px;display:inline-block;padding:0}
+.pw-f p{margin:0 0 6px;line-height:1.5}
+@media(max-width:820px){.pw-f .pw-in{grid-template-columns:1fr 1fr}.pw-f .pw-in>div:first-child{grid-column:1/-1}}
+
+/* 6. Sticky mobile bar: one obvious next step, always toward the freezer build + its parts */
+.pw-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 10px 10px 16px;border-radius:16px;background:#062c50;color:#fff;box-shadow:0 10px 30px #00122650;font-family:Arial,Helvetica,sans-serif;
+  transform:translateY(130%);transition:transform .25s}
+.pw-bar.on{transform:none}
+.pw-bar span{font-size:13px;line-height:1.3}
+.pw-bar a{flex:none;background:linear-gradient(110deg,#ffbd39,#ffca59);color:#352307!important;font-weight:800;font-size:14px;padding:11px 14px;border-radius:11px;text-decoration:none!important}
+@media(max-width:820px){.pw-bar{display:flex}}
+@media (prefers-reduced-motion:reduce){.pw-bar{transition:none}}
+
+/* 7. Demo-only banner and toast */
+.pw-demo{background:#ffe9a8;color:#3a2a00;font:700 12px/1.4 Arial,sans-serif;text-align:center;padding:6px 10px}
+.pw-toast{position:fixed;left:50%;top:20px;transform:translateX(-50%);z-index:99;background:#062c50;color:#fff;font:600 13px/1.4 Arial,sans-serif;padding:10px 16px;border-radius:12px;max-width:90vw;display:none}
+
+/* Site-wide disclosure kept, but as a quiet line instead of a dark bar */
+.disclosure-strip{background:#f3f9fe!important;color:#507087!important;border-bottom:1px solid #dcecf8;font:12px/1.45 Arial,Helvetica,sans-serif!important;padding:7px 16px!important;text-align:center}
+.disclosure-strip a{color:#0b70d0!important}
+
+/* Sticky header: keep in-page anchors (#shop, #box-route-title, #freezer-conversion) from landing under it */
+html{scroll-padding-top:84px}
+@media(max-width:820px){html{scroll-padding-top:112px}}
+/* guide-style.css sets overflow-x:hidden on html/body, which switches off position:sticky. clip keeps the same "no sideways scroll" without breaking it. */
+html,body{overflow-x:clip!important}
